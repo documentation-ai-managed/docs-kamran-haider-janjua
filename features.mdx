@@ -1,0 +1,156 @@
+---
+title: Core Features Guide
+description: Explore the main capabilities of StudyLinx, from university matching to application tracking, designed to streamline your study abroad journey.
+---
+
+## Overview
+
+StudyLinx empowers you to navigate the study abroad process with intelligent tools. You calculate admission probabilities, match with ideal universities and courses, build personalized plans, manage document checklists, and track your progress—all in one dashboard. These features simplify complex decisions and keep you organized.
+
+<Callout kind="info">
+Review your profile completeness to unlock accurate recommendations and timelines.
+</Callout>
+
+## Key Features
+
+Discover the core capabilities at a glance.
+
+<Columns cols={3}>
+  <Card title="Admission Calculator" icon="zap" href="#admission-calculator">
+    Estimate your chances instantly with our AI-driven tool.
+  </Card>
+  <Card title="University Matching" icon="target" href="#matching-algorithms">
+    Find perfect fits based on your profile and preferences.
+  </Card>
+  <Card title="Personalized Plans" icon="calendar" href="#personalized-plans">
+    Get tailored timelines and next steps.
+  </Card>
+  <Card title="Document Checklists" icon="checklist" href="#document-checklists">
+    Never miss a requirement.
+  </Card>
+  <Card title="Progress Dashboard" icon="activity" href="#progress-dashboard">
+    Monitor applications in real-time.
+  </Card>
+</Columns>
+
+## Admission Probability Calculator
+
+Jumpstart your journey with the admission probability calculator.
+
+### Walkthrough
+
+<Steps>
+  <Step title="Select Country and Course" icon="globe">
+    Choose your target country (e.g., United States) and field of study (e.g., Computer Science).
+  </Step>
+  <Step title="Enter Profile Details" icon="user">
+    Input your GPA, test scores (`SAT >1400`), extracurriculars, and essays.
+  </Step>
+  <Step title="Review Matches" icon="bar-chart-3">
+    See probability scores for top universities like MIT or Harvard.
+  </Step>
+  <Step title="Refine and Save" icon="save">
+    Adjust inputs and export your results.
+  </Step>
+</Steps>
+
+```mermaid
+graph TD
+    A[Start: Select Country/Course] --> B[Enter GPA & Scores]
+    B --> C[AI Analysis]
+    C --> D[Probability Scores]
+    D --> E[Top University List]
+    E --> F[Export & Save]
+```
+
+<Callout kind="tip">
+Higher `GPA >3.8` and strong test scores boost your probabilities significantly.
+</Callout>
+
+## Matching Algorithms
+
+Our algorithms pair you with universities using advanced matching.
+
+### How It Works
+
+- **Profile Analysis**: Grades, tests, interests.
+- **University Data**: Acceptance rates, program strengths.
+- **Preferences**: Location, budget, deadlines.
+
+<Tabs>
+  <Tab title="USA" icon="flag">
+    Prioritizes Ivy League and tech hubs for STEM applicants.
+  </Tab>
+  <Tab title="UK" icon="flag">
+    Matches Oxbridge and business schools based on A-levels.
+  </Tab>
+  <Tab title="Germany" icon="flag">
+    Focuses on tuition-free programs for engineering.
+  </Tab>
+</Tabs>
+
+## Personalized Study Plans
+
+Receive custom timelines after matching.
+
+<Expandable title="Sample Timeline for USA MS in CS" default-open="true">
+
+| Milestone | Deadline | Action |
+|-----------|----------|--------|
+| Tests (GRE/TOEFL) | 3 months from now | Schedule & prepare |
+| Applications | 6 months | Gather docs |
+| Visa | 9 months | Apply post-acceptance |
+| Departure | 12 months | Book flights |
+
+</Expandable>
+
+Use the dashboard to set reminders and update progress.
+
+## Application Document Checklists
+
+Stay organized with dynamic checklists.
+
+| Document | USA | UK | Germany |
+|----------|-----|----|---------|
+| Transcripts | Required | Required | Required |
+| SOP | Required | Required | Optional |
+| LORs | 2-3 | 2 | 1-2 |
+| CV/Resume | Required | Optional | Required |
+| Financial Proof | Visa only | Required | Optional |
+
+<Callout kind="alert">
+Upload scans early—deadlines approach fast.
+</Callout>
+
+## Progress Tracking Dashboard
+
+Monitor everything centrally.
+
+- **Application Status**: Pending, Submitted, Accepted.
+- **Deadlines**: Color-coded alerts.
+- **Next Actions**: Personalized todos.
+
+<Tabs>
+  <Tab title="Overview" icon="layout">
+    Summary cards for all applications.
+  </Tab>
+  <Tab title="Timeline" icon="calendar">
+    Gantt-style view of milestones.
+  </Tab>
+  <Tab title="Documents" icon="file-text">
+    Upload and approval tracking.
+  </Tab>
+</Tabs>
+
+## Next Steps
+
+Customize your profile for precise recommendations. Explore [Quickstart](/quickstart) for setup or [Authentication](/authentication) for secure access.
+
+<Columns cols={2}>
+  <Card title="Get Started" icon="rocket" href="/quickstart">
+    Set up in minutes.
+  </Card>
+  <Card title="Support" icon="help-circle" href="/help-center">
+    FAQs and chat.
+  </Card>
+</Columns>

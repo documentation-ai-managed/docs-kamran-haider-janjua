@@ -1,0 +1,204 @@
+---
+title: Integrations and Connections
+description: Learn how to connect StudyLinx with third-party services to enhance your application process and receive updates seamlessly.
+---
+
+## Overview
+
+StudyLinx supports seamless integrations with popular third-party services to streamline your study abroad application process. Connect email providers for instant notifications, calendar apps for deadline reminders, webhooks for real-time status updates, university portals for direct submissions, and document editors for easy data export.
+
+<Callout kind="info">
+Enable integrations in your StudyLinx dashboard under `Settings > Integrations`. Generate API keys or tokens as needed for secure connections.
+</Callout>
+
+## Available Integrations
+
+Explore key integrations that enhance your workflow:
+
+<Columns cols={3}>
+  <Card title="Email Notifications" icon="mail" href="#email-notifications">
+    Receive application updates via Gmail, Outlook, or SendGrid.
+  </Card>
+  <Card title="Calendar Sync" icon="calendar" href="#calendar-sync">
+    Add deadlines to Google Calendar or Outlook automatically.
+  </Card>
+  <Card title="Webhooks" icon="zap" href="#webhooks">
+    Get real-time updates on application status changes.
+  </Card>
+</Columns>
+
+<Columns cols={2}>
+  <Card title="University Portals" icon="globe" href="#university-portals">
+    Integrate with portals like Common App or UCAS.
+  </Card>
+  <Card title="Data Export" icon="download" href="#data-export">
+    Export applications to Google Docs or Microsoft Word.
+  </Card>
+</Columns>
+
+## Email Notifications
+
+Set up email integrations to stay informed about application milestones.
+
+<Steps>
+  <Step title="Enable Integration" icon="settings">
+    Navigate to `Settings > Integrations > Email` in your dashboard.
+    
+    Select your provider and authorize StudyLinx.
+  </Step>
+  <Step title="Configure Events" icon="list">
+    Choose events like `application-submitted` or `deadline-approaching`.
+  </Step>
+  <Step title="Test Connection" icon="check-circle">
+    Send a test email to verify setup.
+  </Step>
+</Steps>
+
+<Tabs>
+  <Tab title="Gmail" icon="mail">
+    Use OAuth2 for secure access.
+    
+````javascript
+// Example OAuth scope
+const scopes = ['https://www.googleapis.com/auth/gmail.send'];
+````
+  </Tab>
+  <Tab title="SendGrid" icon="send">
+    Add your API key from SendGrid dashboard.
+    
+    <ParamField header="Authorization" param-type="string" required="true">
+      `Bearer YOUR_SENDGRID_API_KEY`
+    </ParamField>
+  </Tab>
+</Tabs>
+
+## Calendar Sync
+
+Sync application deadlines to your calendar for better organization.
+
+### Quick Setup
+
+1. Go to `Settings > Integrations > Calendar`.
+2. Select Google Calendar or Outlook.
+3. Grant permissions and map events.
+
+<CodeGroup tabs="Google Calendar,Outlook">
+````javascript
+// Google Calendar API event creation
+const event = {
+  summary: 'Application Deadline: MIT',
+  start: { dateTime: '2024-12-01T09:00:00' },
+  end: { dateTime: '2024-12-01T10:00:00' }
+};
+google.calendar('v3').events.insert({ calendarId: 'primary', resource: event });
+````
+
+````javascript
+// Outlook (Microsoft Graph) example
+const event = {
+  subject: 'Harvard Application Due',
+  start: { dateTime: '2024-11-15T14:00:00', timeZone: 'UTC' },
+  end: { dateTime: '2024-11-15T15:00:00', timeZone: 'UTC' }
+};
+await client.api('/me/events').post(event);
+````
+</CodeGroup>
+
+## Webhooks for Status Updates
+
+Webhooks deliver instant notifications to your server when application statuses change.
+
+<Callout kind="tip">
+Use HTTPS endpoints only for security. Verify payloads with signatures.
+</Callout>
+
+Configure in `Settings > Integrations > Webhooks`. Add your endpoint URL like `https://your-webhook-url.com/studylinx`.
+
+<Request tabs="cURL,JavaScript" show-lines="true">
+```bash
+curl -X POST https://api.example.com/v1/applications/123/webhook \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "url": "https://your-webhook-url.com/events",
+    "events": ["status.updated", "deadline.reminder"]
+  }'
+```
+
+````javascript
+const response = await fetch('https://api.example.com/v1/applications/123/webhook', {
+  method: 'POST',
+  headers: {
+    'Authorization': 'Bearer YOUR_API_KEY',
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    url: 'https://your-webhook-url.com/events',
+    events: ['status.updated', 'deadline.reminder']
+  })
+});
+````
+</Request>
+
+Example incoming webhook payload:
+
+<Response tabs="Success,Error">
+```json
+{
+  "event": "status.updated",
+  "application_id": "app_abc123",
+  "status": "submitted",
+  "university": "MIT",
+  "timestamp": "2024-10-15T10:30:00Z"
+}
+```
+
+```json
+{
+  "error": "invalid_signature",
+  "message": "Webhook signature verification failed"
+}
+```
+</Response>
+
+## University Portals and Data Export
+
+<Expandable title="Advanced: University Portals" default-open="false">
+Direct integrations with portals like Common App require API access.
+
+<ParamField query="portal_id" param-type="string" required="true">
+  ID from the university portal (e.g., `commonapp_us`).
+</ParamField>
+
+Use the dashboard to link accounts securely.
+</Expandable>
+
+For data export:
+
+<Tabs>
+  <Tab title="Google Docs">
+    Export applications as editable documents.
+  </Tab>
+  <Tab title="CSV Download">
+    Bulk export for analysis.
+  </Tab>
+</Tabs>
+
+## Best Practices
+
+- Rotate API keys regularly.
+- Monitor integration logs in the dashboard.
+- Test all connections after setup.
+
+<Callout kind="success">
+Your integrations are now ready! Check `/introduction` for more getting started tips.
+</Callout>
+
+```mermaid
+graph LR
+    A[StudyLinx Dashboard] --> B[Email Provider]
+    A --> C[Calendar App]
+    A --> D[Your Webhook Endpoint]
+    A --> E[University Portal]
+    style A fill:#0D6EFD
+```
